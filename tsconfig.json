@@ -1,0 +1,10 @@
+{
+  "extends": "./.svelte-kit-generated/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  }
+}

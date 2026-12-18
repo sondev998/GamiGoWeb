@@ -1,0 +1,10 @@
+node_modules/
+.svelte-kit/
+.svelte-kit-generated/
+build/
+build-web/
+.env
+.env.*
+!.env.example
+test-results/
+.npm-cache/

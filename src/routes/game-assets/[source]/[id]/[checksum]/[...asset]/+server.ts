@@ -1,0 +1,24 @@
+import { lookup } from 'mime-types';
+import { ApiError } from '$lib/server/api';
+import { readAsset } from '$lib/server/game-build';
+import { sourceServer } from '$lib/server/game-source';
+import type { RequestHandler } from './$types';
+
+export const GET: RequestHandler = async ({ params, url }) => {
+  const { source, id, checksum, asset } = params;
+  try {
+    const { body, size } = await readAsset(sourceServer(source), id, checksum, asset);
+    const prefix = `${url.origin}/game-assets/${source}/${id}/${checksum}/`;
+    const contentType = lookup(asset) || 'application/octet-stream';
+    const headers = new Headers({
+      'Content-Type': contentType,
+      'Content-Length': String(size),
+      'Cache-Control': contentType === 'text/html' || contentType === 'application/xhtml+xml' || contentType === 'image/svg+xml' ? 'no-store' : 'public, max-age=3600',
+      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': `sandbox allow-scripts allow-pointer-lock; default-src 'none'; script-src ${prefix} 'unsafe-inline' 'unsafe-eval' blob:; style-src ${prefix} 'unsafe-inline'; img-src ${prefix} data: blob:; media-src ${prefix} data: blob:; font-src ${prefix} data:; connect-src ${prefix}; worker-src ${prefix} blob:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'`
+    });
+    return new Response(body, { headers });
+  } catch (error) { return new Response('Không thể tải tài nguyên game.', { status: error instanceof ApiError ? error.status : 502 }); }
+};
