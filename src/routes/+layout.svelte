@@ -17,7 +17,6 @@
 </svelte:head>
 
 <div class="site-shell" class:player-shell={isPlayer}>
-  {#if !isPlayer}
   <aside class="site-sidebar">
     <a class="brand" href="/"><span class="brand-icon"><i class="bi bi-controller"></i></span><span>Gami<span>Go</span></span></a>
     <nav aria-label="Điều hướng chính">
@@ -29,7 +28,6 @@
     </nav>
     <div class="sidebar-foot"><div class="online-dot"></div><span>GamiGo Web</span></div>
   </aside>
-  {/if}
   <div class="site-content">
     {#if !isPlayer}
     <header class="site-header">

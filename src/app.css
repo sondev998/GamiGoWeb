@@ -11,7 +11,6 @@
 @media(max-width:760px){:root{--sidebar:0px}.site-sidebar{inset:auto 0 0;width:100%;height:70px;padding:0 8px;border-right:0;border-top:1px solid var(--border);box-shadow:0 -4px 14px #525d960d}.site-sidebar .brand,.sidebar-foot{display:none}.site-sidebar nav{display:flex;margin:0;height:100%;gap:0;justify-content:space-around;align-items:center}.site-sidebar nav a{flex:1;justify-content:center;flex-direction:column;gap:5px;font-size:11px;padding:8px 5px;border-radius:10px}.site-sidebar nav a i{font-size:23px}.site-sidebar nav a.active{background:transparent;color:#743cf0}.mobile-brand{display:inline-flex;font-size:25px}.brand-icon{width:37px;height:37px;border-radius:11px;font-size:24px}.header-label{display:none}.site-header{height:69px;padding-inline:17px}.site-content{padding-bottom:70px}.content-inner{padding:20px 16px 28px}.hero{min-height:208px;padding:22px 19px;border-radius:19px}.hero h1{font-size:25px;letter-spacing:-.6px}.hero-copy{max-width:70%}.hero p{font-size:12px;line-height:1.55;margin:10px 0 15px}.hero-button{font-size:11px;padding:10px;gap:5px}.hero-art{right:0;width:37%}.hero-tile{width:43%;border-width:2px}.hero-art:has(.hero-tile) .hero-controller{font-size:40px}.hero-controller{font-size:70px}.section{margin-top:27px}.section-heading h2{font-size:19px;gap:6px}.section-heading h2 i{font-size:21px}.section-heading p{font-size:11px}.section-heading>a{font-size:11px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-card-info{gap:5px}.game-card h3{font-size:14px}.popular-row{gap:10px;padding:10px}.popular-rank{font-size:14px;min-width:20px}.popular-row img{width:57px;height:57px}.popular-info h3{font-size:14px}.popular-info span{font-size:10px}.popular-row .button{font-size:11px;padding:9px 11px;gap:4px}.page-heading h1{font-size:25px}.catalog-toolbar{gap:8px}.catalog-toolbar select{padding:0 8px;font-size:12px}.player-stage{border-radius:12px}.site-footer{padding:8px 15px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-.player-shell .site-content { margin-left: 0; padding-bottom: 0; }
 .player-shell .content-inner { max-width: none; padding: 0 16px 24px; }
 .player-header {
   display: flex;
@@ -83,6 +82,8 @@
   color: #fff;
 }
 @media (max-width: 760px) {
+  .player-shell .site-sidebar { display: none; }
+  .player-shell .site-content { padding-bottom: 0; }
   .player-shell .content-inner { padding-inline: 10px; }
   .player-header { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 0; }
   .player-heading > img { width: 40px; height: 40px; }
