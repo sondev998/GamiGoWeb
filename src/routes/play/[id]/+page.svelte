@@ -73,8 +73,26 @@
 </script>
 
 <svelte:head><title>{data.game.title} | GamiGo</title></svelte:head>
-<a class="back-link" href="/games"><i class="bi bi-arrow-left"></i> Tất cả game</a>
-<div class="player-heading"><img src={iconPath(data.game.iconUrl)} alt=""/><div><h1>{data.game.title}</h1><p>{data.game.category || 'Game giải trí'} · {count(data.game.playCount)} lượt chơi</p></div><div class="player-controls"><button type="button" class="secondary-button" onclick={prepare} disabled={loading} aria-label="Tải lại game"><i class="bi bi-arrow-clockwise"></i><span>Tải lại</span></button><button type="button" class="secondary-button" onclick={fullscreen} disabled={!frameUrl} aria-label="Toàn màn hình"><i class="bi bi-arrows-fullscreen"></i><span>Toàn màn hình</span></button></div></div>
+<header class="player-header">
+  <div class="player-heading">
+    <img src={iconPath(data.game.iconUrl)} alt="" />
+    <div>
+      <h1>{data.game.title}</h1>
+      <p>{count(data.game.playCount)} lượt chơi</p>
+    </div>
+  </div>
+  <div class="player-toolbar">
+    <a class="secondary-button player-back" href="/games"><i class="bi bi-arrow-left" aria-hidden="true"></i> Tất cả game</a>
+    <div class="player-controls">
+      <button type="button" class="secondary-button" onclick={prepare} disabled={loading} aria-label="Tải lại game" title="Tải lại game">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Tải lại</span>
+      </button>
+      <button type="button" class="secondary-button" onclick={fullscreen} disabled={!frameUrl} aria-label="Toàn màn hình" title="Toàn màn hình">
+        <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i><span>Toàn màn hình</span>
+      </button>
+    </div>
+  </div>
+</header>
 <div class="player-stage" class:expanded bind:this={stage}>
   {#if frameUrl}{#key frameKey}<iframe src={frameUrl} title={data.game.title} {sandbox} allow="fullscreen; autoplay; gamepad" allowfullscreen onload={loaded}></iframe>{/key}{/if}
   {#if loading || message}<div class="player-state" role={message ? 'alert' : 'status'}>{#if loading}<div class="spinner"></div><h2>Đang tải game</h2><p>Đang chuẩn bị build game, vui lòng chờ.</p>{:else}<i class="bi bi-exclamation-circle"></i><h2>Không thể mở game</h2><p>{message}</p><button class="button" onclick={prepare}>Thử lại</button>{/if}</div>{/if}

@@ -3,6 +3,7 @@
   import '../app.css';
   import { page } from '$app/state';
   let { children } = $props();
+  const isPlayer = $derived(page.route.id === '/play/[id]');
   const navigation = [
     { href: '/', icon: 'house-door-fill', label: 'Trang chủ' },
     { href: '/games', icon: 'controller', label: 'Tất cả game' }
@@ -15,7 +16,8 @@
   <meta name="theme-color" content="#f5f6fc" />
 </svelte:head>
 
-<div class="site-shell">
+<div class="site-shell" class:player-shell={isPlayer}>
+  {#if !isPlayer}
   <aside class="site-sidebar">
     <a class="brand" href="/"><span class="brand-icon"><i class="bi bi-controller"></i></span><span>Gami<span>Go</span></span></a>
     <nav aria-label="Điều hướng chính">
@@ -27,11 +29,14 @@
     </nav>
     <div class="sidebar-foot"><div class="online-dot"></div><span>GamiGo Web</span></div>
   </aside>
+  {/if}
   <div class="site-content">
+    {#if !isPlayer}
     <header class="site-header">
       <a class="brand mobile-brand" href="/"><span class="brand-icon"><i class="bi bi-controller"></i></span><span>Gami<span>Go</span></span></a>
       <div class="header-label">{page.url.pathname === '/' ? 'Khám phá' : 'Kho game'}</div>
     </header>
+    {/if}
     <main class="content-inner">{@render children()}</main>
     <footer class="site-footer">GamiGo <span>·</span> Chơi game trực tuyến</footer>
   </div>
