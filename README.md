@@ -7,6 +7,7 @@
 Yêu cầu Node.js 22.13 trở lên. Nhấp đúp `GamiGoWeb/start_web.bat`. Web mặc định kết nối Dashboard đã triển khai tại `https://gamigodasboard.onrender.com`. Để dùng Dashboard local, khởi động Dashboard và đặt `GAMIGO_API_URL=http://127.0.0.1:3001` trước khi chạy Web.
 
 - GamiGoWeb: `http://127.0.0.1:3002`
+- Game chạy ở `http://localhost:3002` để có origin riêng và lưu được `localStorage`. Với Vite, cả hai địa chỉ dùng cổng 5174.
 
 Chạy chế độ phát triển trong thư mục GamiGoWeb:
 
@@ -33,7 +34,7 @@ npm start
 - Trang chơi tải ZIP, kiểm tra kích thước và SHA-256, phục vụ tài nguyên từ ZIP và chạy `index.html` trong iframe sandbox. Có tải lại và toàn màn hình.
 - Chơi với tư cách khách.
 
-Iframe dùng origin sandbox và chỉ cho phép kết nối đến tài nguyên của build hiện tại. Game cần hỗ trợ môi trường HTML5 sandbox, không phụ thuộc truy cập cookie/storage của trang web hoặc dịch vụ SDK bên ngoài. Build được lưu cache tối đa 160 MB trong bộ nhớ, phân biệt theo máy chủ và tải lại khi cần, không có database riêng.
+Iframe chỉ cho phép kết nối đến tài nguyên của build hiện tại. Khi có origin game riêng, game có thể dùng `localStorage` trên origin đó. Các game dùng chung kho lưu trữ, vì vậy hãy đặt tiền tố theo ID game cho mỗi khóa và chỉ dùng cấu hình này với build đáng tin cậy. Giữ hostname và cổng của game ổn định để các bản build mới đọc được dữ liệu đã lưu. Build được lưu cache tối đa 160 MB trong bộ nhớ và tải lại khi cần.
 
 ## Triển khai Node.js hosting
 
@@ -46,5 +47,8 @@ Build bằng `npm ci` rồi `npm run build`. Start command `npm start` (entry `b
 | `HOST` | `0.0.0.0` |
 | `PORT` | Cổng do hosting cấp |
 | `ORIGIN` | Origin HTTPS công khai của web, ví dụ `https://play.example.com` |
+| `GAMIGO_GAME_ORIGIN` | Origin HTTPS riêng để phục vụ game, ví dụ `https://games.example.com`. Cần đặt biến này để bật lưu cục bộ trên hosting. |
+
+Trỏ cả hai hostname vào GamiGoWeb và giữ nguyên header `Host` khi chuyển tiếp yêu cầu. Trên hostname game, cấu hình proxy chỉ chuyển tiếp đường dẫn `/game-assets/`. Dùng hostname dành riêng cho build game và giới hạn cookie của web vào hostname của web. Nếu chưa cấu hình `GAMIGO_GAME_ORIGIN`, iframe trên hosting tiếp tục dùng sandbox chặn storage.
 
 GamiGoWeb gọi API từ server, nên không cần bật CORS trên Dashboard. Khi thay đổi build game, tải lại trang chơi để nhận phiên bản mới.
