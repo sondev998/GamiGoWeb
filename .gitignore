@@ -3,6 +3,7 @@ node_modules/
 .svelte-kit-generated/
 build/
 build-web/
+.gamigo-launch-*/
 .env
 .env.*
 !.env.example

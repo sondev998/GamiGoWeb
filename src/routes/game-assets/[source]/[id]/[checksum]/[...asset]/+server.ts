@@ -2,6 +2,7 @@ import { lookup } from 'mime-types';
 import { ApiError } from '$lib/server/api';
 import { readAsset } from '$lib/server/game-build';
 import { sourceServer } from '$lib/server/game-source';
+import { adaptGameViewport } from '$lib/server/game-viewport';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, url }) => {
@@ -19,6 +20,11 @@ export const GET: RequestHandler = async ({ params, url }) => {
       'Referrer-Policy': 'no-referrer',
       'Content-Security-Policy': `sandbox allow-scripts allow-pointer-lock; default-src 'none'; script-src ${prefix} 'unsafe-inline' 'unsafe-eval' blob:; style-src ${prefix} 'unsafe-inline'; img-src ${prefix} data: blob:; media-src ${prefix} data: blob:; font-src ${prefix} data:; connect-src ${prefix}; worker-src ${prefix} blob:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'`
     });
+    if (asset === 'index.html' && contentType === 'text/html') {
+      const html = adaptGameViewport(await new Response(body).text());
+      headers.delete('Content-Length');
+      return new Response(html, { headers });
+    }
     return new Response(body, { headers });
   } catch (error) { return new Response('Không thể tải tài nguyên game.', { status: error instanceof ApiError ? error.status : 502 }); }
 };

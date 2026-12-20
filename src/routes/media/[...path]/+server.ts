@@ -1,10 +1,10 @@
-import { apiResponse, selectedServer } from '$lib/server/api';
+import { apiResponse, configuredServer } from '$lib/server/api';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ params, cookies }) => {
+export const GET: RequestHandler = async ({ params }) => {
   if (!/^uploads\/[a-f0-9-]{36}\/icon(?:-[a-f0-9-]{36})?\.(?:png|jpg|webp)$/i.test(params.path)) return new Response(null, { status: 404 });
   try {
-    const response = await apiResponse(selectedServer(cookies), '/' + params.path);
+    const response = await apiResponse(configuredServer(), '/' + params.path);
     if (!response.ok) return new Response(null, { status: response.status });
     const type = response.headers.get('content-type') || '';
     if (!/^image\/(png|jpeg|webp)(?:;|$)/.test(type)) return new Response(null, { status: 502 });

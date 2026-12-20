@@ -1,16 +1,13 @@
 import { env } from '$env/dynamic/private';
-import { dev } from '$app/environment';
 import type { Game } from '$lib/types';
-import type { Cookies } from '@sveltejs/kit';
 
-export const serverCookie = 'gamigo_web_server';
-const deployedServer = 'https://moral-darkslateblue-bear-43.hostingersite.com';
+const deployedServer = 'https://gamigodasboard.onrender.com';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-export function normalizeServer(value: string) {
+function normalizeServer(value: string) {
   try {
     const url = new URL(value.trim());
     if (value.length > 512 || !['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error();
@@ -18,21 +15,7 @@ export function normalizeServer(value: string) {
   } catch { throw new ApiError(400, 'Nhập URL máy chủ hợp lệ, gồm http:// hoặc https:// và không có đường dẫn.'); }
 }
 
-export function defaultServer() { return normalizeServer(env.GAMIGO_API_URL || deployedServer); }
-
-export function allowedServer(value: string) {
-  const server = normalizeServer(value);
-  const localWeb = dev || (['127.0.0.1', 'localhost', '::1'].includes(env.HOST || '') && /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?\/?$/.test(env.ORIGIN || ''));
-  const allowed = (env.GAMIGO_ALLOWED_API_URLS || '').split(',').map(value => value.trim()).filter(Boolean).map(normalizeServer);
-  if (!localWeb && server !== defaultServer() && !allowed.includes(server)) throw new ApiError(403, 'Máy chủ này chưa được cấu hình cho phép trên GamiGoWeb.');
-  return server;
-}
-
-export function selectedServer(cookies: Cookies) {
-  const value = cookies.get(serverCookie);
-  if (value) { try { return allowedServer(value); } catch { /* Use the configured default. */ } }
-  return defaultServer();
-}
+export function configuredServer() { return normalizeServer(env.GAMIGO_API_URL || deployedServer); }
 
 export function apiUrl(path: string, server: string) {
   const base = new URL(server);

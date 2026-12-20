@@ -1,13 +1,13 @@
 import { json } from '@sveltejs/kit';
 import { randomUUID } from 'node:crypto';
-import { ApiError, selectedServer } from '$lib/server/api';
+import { ApiError, configuredServer } from '$lib/server/api';
 import { prepareBuild } from '$lib/server/game-build';
 import { gameSource } from '$lib/server/game-source';
 import type { RequestHandler } from './$types';
 
-export const POST: RequestHandler = async ({ params, cookies }) => {
+export const POST: RequestHandler = async ({ params }) => {
   try {
-    const server = selectedServer(cookies);
+    const server = configuredServer();
     const { game } = await prepareBuild(server, params.id);
     const source = gameSource(server);
     return json({ url: `/game-assets/${source}/${game.id}/${game.checksum}/index.html`, source, playId: randomUUID() });

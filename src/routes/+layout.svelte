@@ -30,8 +30,7 @@
   <div class="site-content">
     <header class="site-header">
       <a class="brand mobile-brand" href="/"><span class="brand-icon"><i class="bi bi-controller"></i></span><span>Gami<span>Go</span></span></a>
-      <div class="header-label">{page.url.pathname === '/' ? 'Khám phá' : page.url.pathname === '/settings' ? 'Cài đặt' : 'Kho game'}</div>
-      <a class="header-settings" href="/settings" aria-current={page.url.pathname === '/settings' ? 'page' : undefined}><i class="bi bi-gear"></i><span>Cài đặt</span></a>
+      <div class="header-label">{page.url.pathname === '/' ? 'Khám phá' : 'Kho game'}</div>
     </header>
     <main class="content-inner">{@render children()}</main>
     <footer class="site-footer">GamiGo <span>·</span> Chơi game trực tuyến</footer>
